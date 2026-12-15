@@ -80,6 +80,46 @@
     "evidence": "Người gán nhãn tráo ID 2 xe ở 2 làn cạnh nhau đúng tại f33: từ f30–32 xe L1423 chạy làn x ≈ -8 m và L1427 chạy làn x ≈ -4 m, sang f33 hai nhãn đổi vị trí ngang gần 4 m cho nhau, khiến cả v1 và v2 đều bị đổi ID tại f33."
   },
   {
+    "ep": "01-cls-L1434-58",
+    "root_cause": "LBL",
+    "evidence": "156 pts, 34.1 m; track 1434 nhay tu (5.92,-37.07) kich thuoc 4.48x1.80x1.60m (f55) sang (2.88,-34.00) kich thuoc 3.84x2.13x2.17m (f56-59) nhung giu cls=1; ca v1 va v2 deu du doan cls=2 (score 0.99)."
+  },
+  {
+    "ep": "01-cls-L1196-10",
+    "root_cause": "LBL",
+    "evidence": "58 pts, 36.2 m; track 1196 (f10-14) co kich thuoc xe con 4.4x1.69x1.58m nhung nhan gan nham cls=2; ca v1 va v2 (pred 20088, score 0.98) deu du doan dung cls=1."
+  },
+  {
+    "ep": "01-id-L1228-26",
+    "root_cause": "MDL",
+    "evidence": "79 pts, 41.1 m, khong co khoang dut du lieu (gap=0); tu f25 sang f26 hai du doan v2 20007 va 20122 tu hoan doi ID cho nhau (score 0.96) trong khi nhan 1228 giu nguyen."
+  },
+  {
+    "ep": "04-id-P20108-16",
+    "root_cause": "MDL",
+    "evidence": "81 pts, 37.8 m, cach khoang dut gan nhat 9 frame (dut o f4, f7); tu f15 sang f16 du doan v2 20108 va 20072 tu hoan doi ID cho nhau giua nhan 1226 va 1190 (score 0.94)."
+  },
+  {
+    "ep": "01-id-P20007-26",
+    "root_cause": "MDL",
+    "evidence": "62 pts, 41.0 m, khong co khoang dut du lieu; tai f26 pred 20007 hoan doi ID voi 20122 (score 0.96) tren 2 track nhan on dinh."
+  },
+  {
+    "ep": "03-id-L1259-51",
+    "root_cause": "MDL",
+    "evidence": "148 pts, 28.2 m, khong co khoang dut quanh f51 (dut gan nhat o f21); nhan 1259 di chuyen deu nhung v2 (pred 20140 o f47) bi miss 3 frame f48-50 roi bat lai thanh ID moi 20243 o f51 (score 0.93)."
+  },
+  {
+    "ep": "04-id-L1187-20",
+    "root_cause": "SNS",
+    "evidence": "0 pts, xa 64.7 m, score 0.49; nhan 1187 di ra xa dan tu f15 (44.6m) den f20 (64.7m) khien hop khong con diem LiDAR, tracker mat dau f15-19 va doi sang pred 20149 o f20."
+  },
+  {
+    "ep": "04-id-L1190-16",
+    "root_cause": "MDL",
+    "evidence": "92 pts, 38.0 m, khong co khoang dut quanh f16 (cach f7 9 frame); tai f16 nhan 1190 on dinh nhung bi pred v2 doi tu 20072 sang 20108 (score 0.94)."
+  },
+  {
     "ep": "01-miss-L1214-17",
     "root_cause": "MDL",
     "evidence": "Frame 17-24 (7 frame), class 5, cách 27.2m, có 27.5 điểm LiDAR (ít nhất 12 điểm). Bản v1 bắt được frame 17-22 nhưng v2 bỏ sót."
