@@ -28,11 +28,14 @@
 - **Khoảng đứt dữ liệu (`ego.json`):** Mức giảm recall quanh khoảng đứt ±2 frame (−3,7 đpt) tương đương ngoài khoảng đứt (−3,6 đpt); **89,4% (84/94)** IDSW của v2 xảy ra ngoài khoảng đứt. Do đó khoảng đứt **không** phải nguyên nhân chính khiến v2 suy giảm.
 
 ## 4. Phân loại nguyên nhân gốc trên mẫu 40 episode (T4)
-*(Lưu ý: Sẽ cập nhật bảng đếm cuối cùng sau khi P2 hoàn tất đủ 40/40 episode trong `ket-qua/triage.json`.)*
-- **MDL (Lỗi mô hình v2 — nguyên nhân chính):** Gồm bỏ sót Class 5 ở cự ly gần có 27–104 điểm LiDAR (`01-miss-L1214-17`, `04-miss-L1132-1`), nhảy ID giữa 2 xe gần nhau (`04-id-P20164-23`, `03-id-L1127-18`, `05-id-L1186-16`), co chiều dài xe lớn Class 3 từ ~12 m xuống ~7,5 m (`03-size-L1363-50`, `04-size-L1172-4`), và lật ngược hướng yaw ~178° (`02-yaw-L1251-24`, `02-yaw-L1142-6`).
-- **LBL (Lỗi nhãn):** Nhãn vẽ trùng 2 hộp trên cùng 1 xe gây IDSW giả cho cả v1 & v2 (`05-id-P20369-40`, `05-id-P20327-33`, `01-id-L1339-43`, `01-id-P20271-54`), tráo ID nhãn (`05-id-L1423-33`), và thiếu nhãn GT trên xe thật có 60–78 điểm (`04-fp-P20155-21`, `01-fp-P20206-33`).
-- **SNS (Cảm biến / che khuất):** Các hộp 0 điểm LiDAR ở xa (30–47 m) hoặc mất điểm đột ngột do che khuất, cả v1 và v2 đều lỗi giống nhau (`03-id-L1261-49`, `04-miss-L1182-20`, `04-miss-L1187-10`, `05-miss-L1527-44`).
-- **PRC (Quy trình):** Lệch vị trí nhãn sau khoảng đứt frame 21 ở `sequence_03` (`03-fp-P20133-23`).
+Phân bổ nguyên nhân gốc trên đủ **40/40 episode** (`ket-qua/triage.json`, đã phản biện chéo):
+
+| Nguyên nhân gốc | Số episode (a/40) | Tỉ lệ | Ví dụ tiêu biểu |
+| --- | ---: | ---: | --- |
+| **MDL (Mô hình v2)** | **17 / 40** | **42,5%** | Bỏ sót Class 5 đủ điểm (`01-miss-L1214-17`, `04-miss-L1132-1`), nhảy ID (`04-id-P20164-23`, `03-id-L1127-18`), co kích thước Class 3 (`03-size-L1363-50`, `04-size-L1172-4`), lật hướng 180° (`02-yaw-L1251-24`) |
+| **LBL (Nhãn)** | **12 / 40** | **30,0%** | Nhãn trùng 2 hộp trên cùng 1 xe (`05-id-P20369-40`, `05-id-P20327-33`, `01-id-L1339-43`, `01-id-P20271-54`), tráo ID nhãn (`05-id-L1423-33`), thiếu nhãn GT (`04-fp-P20155-21`, `01-fp-P20206-33`) |
+| **SNS (Cảm biến)** | **8 / 40** | **20,0%** | Hộp 0 điểm LiDAR ở xa 30–47 m hoặc bị che khuất đột ngột, cả v1 và v2 đều lỗi (`03-id-L1261-49`, `04-miss-L1182-20`, `04-miss-L1187-10`, `05-miss-L1527-44`) |
+| **PRC (Quy trình)** | **3 / 40** | **7,5%** | Lệch vị trí nhãn so với LiDAR ngay sau khoảng đứt dữ liệu frame 21 ở `sequence_03` (`03-fp-P20133-23`) |
 
 ## 5. Sửa nhãn có bằng chứng (T5) & Hành động tiếp theo
 - **T5 (`ket-qua/fixes.csv`):** Đang chờ P3 chốt danh sách ≤ 30 thao tác sửa nhãn có bằng chứng LiDAR (tag `fixes-d28`) và cập nhật số lượng cuối vào mục này.
