@@ -106,8 +106,8 @@
   },
   {
     "ep": "03-id-L1259-51",
-    "root_cause": "MDL",
-    "evidence": "148 pts, 28.2 m, khong co khoang dut quanh f51 (dut gan nhat o f21); nhan 1259 di chuyen deu nhung v2 (pred 20140 o f47) bi miss 3 frame f48-50 roi bat lai thanh ID moi 20243 o f51 (score 0.93)."
+    "root_cause": "SNS",
+    "evidence": "Tai f47 co 1010 pts nhung o 3 frame lien tiep f48-50 so diem LiDAR tut ve 0 pts (bi che khuat hoan toan), toi f51 moi co lai 148 pts (d=28.2 m). Do mat tin hieu LiDAR nen ca v1 (P20143->P20246) lan v2 (P20140->P20243) deu miss f48-50 va deu doi ID tai f51."
   },
   {
     "ep": "04-id-L1187-20",
