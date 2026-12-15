@@ -42,3 +42,27 @@ Phân bổ nguyên nhân gốc trên đủ **40/40 episode** (`ket-qua/triage.js
 - **Đề xuất hành động:**
   1. **Đội mô hình (Rework):** Khắc phục tụt recall Class 5, lỗi co kích thước Class 3, lật hướng yaw và liên kết tracker; kiểm thử lại phải đạt Recall Class 5 ≥ 84% và IDSW ≤ 50.
   2. **Đội dữ liệu (Rework nhãn & Hold quy trình `sequence_03`):** Áp dụng `fixes.csv` (xóa nhãn trùng, sửa tráo ID, bổ sung nhãn thiếu) và kiểm tra đồng bộ frame sau khoảng đứt ở `sequence_03`.
+
+---
+
+## 6. Recall có trọng số theo class (so sánh v1 vs v2)
+
+- **Lý do chọn trọng số:** Class 1 chiếm tới **67,4% (4597/6816)** tổng số nhãn nên recall gộp bị chi phối bởi xe con, che lấp rủi ro ở các nhóm ít mẫu hơn. Nhóm dùng cùng bộ trọng số an toàn cho cả v1 và v2: `w = {Class 1: 1, Class 2: 2, Class 3: 2, Class 4: 2, Class 5: 3}` (tăng trọng số cho xe lớn/2 bánh `w=2`, cao nhất cho Class 5 `w=3` vì rủi ro an toàn cao).
+
+| Class | Trọng số `w` | TP v1 / GT | TP v2 / GT | `w × TP v1` | `w × TP v2` | `w × GT` |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Class 1 | 1 | 3808 / 4597 | 3787 / 4597 | 3808 | 3787 | 4597 |
+| Class 2 | 2 | 202 / 222 | 202 / 222 | 404 | 404 | 444 |
+| Class 3 | 2 | 125 / 155 | 125 / 155 | 250 | 250 | 310 |
+| Class 4 | 2 | 1107 / 1320 | 1093 / 1320 | 2214 | 2186 | 2640 |
+| Class 5 | 3 | 441 / 522 | 231 / 522 | 1323 | 693 | 1566 |
+| **Tổng có trọng số** | — | — | — | **7999** | **7320** | **9557** |
+
+- **Recall có trọng số:** **v1 = `7999/9557` (83,70%)** → **v2 = `7320/9557` (76,59%)**, giảm **−7,10 đpt** — gấp gần **2 lần** mức giảm **−3,6 đpt** của recall thường (`83,4% → 79,8%`), khẳng định v2 suy giảm nghiêm trọng chứ không phải "giảm nhẹ".
+- **IDSW (báo riêng):** Tăng từ **49 (v1)** lên **94 (v2)** (+45 sự kiện, +91,8%; 89,4% nằm ngoài khoảng đứt).
+
+## 7. Giới hạn khi quy phần suy giảm recall cho từng nguyên nhân
+
+1. **Mẫu 40/1009 episode chỉ đại diện theo cơ cấu lấy mẫu:** Bộ 40 episode giới hạn tối đa 24 episode cấu trúc (`id/cls/yaw/size`) nên tỉ lệ `MDL 42,5% / LBL 30,0% / SNS 20,0% / PRC 7,5%` phản ánh tỷ trọng trên mẫu kiểm định, không thể nhân trực tiếp để quy chính xác từng phần trăm trên toàn bộ −245 TP.
+2. **Độ dài và trọng số frame khác nhau giữa các episode:** Một episode `miss` có thể kéo dài 1 frame hoặc 11 frame, trong khi episode `id/cls/yaw/size` chỉ đo lỗi ghép cặp/thuộc tính chứ không trực tiếp làm giảm recall gộp (IoU ≥ 0,3 không xét class).
+3. **Đan xen nguyên nhân trên cùng đối tượng:** Một số ca vừa có nhãn lỗi/thưa điểm LiDAR (`LBL`/`SNS`), vừa chịu ảnh hưởng bởi tracker v2 (`MDL`), nên việc quy 100% một ca cho một mã duy nhất chỉ mang tính xấp xỉ nguyên nhân chi phối chính.
