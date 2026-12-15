@@ -38,7 +38,7 @@ Phân bổ nguyên nhân gốc trên đủ **40/40 episode** (`ket-qua/triage.js
 | **PRC (Quy trình)** | **3 / 40** | **7,5%** | Lệch vị trí nhãn so với LiDAR ngay sau khoảng đứt dữ liệu frame 21 ở `sequence_03` (`03-fp-P20133-23`) |
 
 ## 5. Sửa nhãn có bằng chứng (T5) & Hành động tiếp theo
-- **T5 (`ket-qua/fixes.csv`):** Đang chờ P3 chốt danh sách ≤ 30 thao tác sửa nhãn có bằng chứng LiDAR (tag `fixes-d28`) và cập nhật số lượng cuối vào mục này.
+- **T5 (`ket-qua/fixes.csv`, tag `fixes-d28`):** Đã chốt **12 thao tác sửa nhãn** có bằng chứng LiDAR (trong giới hạn ≤ 30 thao tác), xử lý các lỗi nhãn trùng, tráo ID và thiếu nhãn GT đã xác nhận ở T4.
 - **Đề xuất hành động:**
   1. **Đội mô hình (Rework):** Khắc phục tụt recall Class 5, lỗi co kích thước Class 3, lật hướng yaw và liên kết tracker; kiểm thử lại phải đạt Recall Class 5 ≥ 84% và IDSW ≤ 50.
   2. **Đội dữ liệu (Rework nhãn & Hold quy trình `sequence_03`):** Áp dụng `fixes.csv` (xóa nhãn trùng, sửa tráo ID, bổ sung nhãn thiếu) và kiểm tra đồng bộ frame sau khoảng đứt ở `sequence_03`.
