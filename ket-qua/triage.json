@@ -158,5 +158,45 @@
     "ep": "05-miss-L1527-44",
     "root_cause": "SNS",
     "evidence": "Frame 44-47 (4 frame), ở xa (45.7m), có 0 điểm LiDAR trong hộp, cả v1 và v2 đều bỏ sót."
+  },
+  {
+    "ep": "04-miss-L1226-21",
+    "root_cause": "SNS",
+    "evidence": "L1226 is missed in 4 frames (21-24); support is 0 points in every frame, median range 27.87 m, yaw jump 2.8 deg. SNS is favored due to no returns; inspect point cloud and box placement to rule out LBL."
+  },
+  {
+    "ep": "05-fp-P20034-7",
+    "root_cause": "LBL",
+    "evidence": "Prediction track persists 15 frames; median support 2952.5 points (minimum 1643), range 6.97 m, mean score 0.922. A missing annotation (LBL) and model FP remain possible; inspect points and neighboring labels before concluding."
+  },
+  {
+    "ep": "03-miss-L1377-54",
+    "root_cause": "LBL",
+    "evidence": "GT track lasts 8 frames; episode frames 54-56 has at least 45 points and median range 36.77 m. Size jump is 0.44 while yaw jump is 177.0 deg, suggesting a label heading issue; compare box yaw with point-cloud orientation in all 3 frames."
+  },
+  {
+    "ep": "02-miss-L1132-18",
+    "root_cause": "LBL",
+    "evidence": "Miss spans 4 frames (18,20-22), with 2-7 points at 61.88 m; label yaw jump is 178.5 deg. SNS (sparse distant returns) and LBL (heading flip) both fit. Compare point coverage and box orientation against point shape per frame."
+  },
+  {
+    "ep": "01-miss-L1292-26",
+    "root_cause": "MDL",
+    "evidence": "Five consecutive misses in frames 26-30; label is stable (size jump 0.27, yaw jump 10 deg), range 23.02 m, support median 40 points and minimum 2, speed 1.56 m/s. MDL and SNS remain plausible; compare framewise support and v1 detections."
+  },
+  {
+    "ep": "04-miss-L1133-1",
+    "root_cause": "PRC",
+    "evidence": "Episode spans frames 1-3 next to sequence gap at frame 4; support 55-92 points, range 18.56 m, stable label (size jump 0, yaw jump 6 deg). PRC and MDL are possible; inspect timestamps/ego transform and v1 output around frames 1-4."
+  },
+  {
+    "ep": "03-fp-P20123-22",
+    "root_cause": "PRC",
+    "evidence": "FP spans frames 22-25 and is marked near a sequence gap; mean score 0.847, range 16.99 m, support varies (minimum 27, median 450.5 points). PRC alignment and model FP are both possible; inspect timestamps/ego transform and point-to-box alignment around frames 20-27."
+  },
+  {
+    "ep": "01-miss-L1434-53",
+    "root_cause": "SNS",
+    "evidence": "Three consecutive misses in frames 53-55, 7 points per frame at 37.5 m; label is stable (size jump 0.44, yaw jump 2.1 deg), with no nearby gap. SNS is favored; compare neighboring-frame point density and v1 output to rule out MDL."
   }
 ]
